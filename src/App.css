@@ -1,0 +1,39 @@
+html {
+  scroll-behavior: smooth;
+  background-color: black;
+}
+
+body {
+  margin: 0;
+  background-color: black;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Canvas hamesha piche rahega par images ke upar */
+canvas {
+  position: fixed !important;
+  inset: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 5 !important; /* Fixed index */
+  pointer-events: none !important;
+}
+
+/* Sections ko relative rakhein taake wo canvas ke upar scroll hon */
+section {
+  position: relative;
+  z-index: 20; /* UI hamesha top par */
+  width: 100%;
+}
+
+img {
+  will-change: opacity, transform;
+}
+/* Layers hierarchy */
+.fixed.inset-0.z-0 { z-index: 0; }  /* Images at the very back */
+.fixed.inset-0.z-10 { z-index: 10; } /* 3D Dog in middle */
+.relative.z-20 { z-index: 20; }     /* UI/Text on top */
